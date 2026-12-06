@@ -180,6 +180,10 @@ body{padding-bottom:76px}}
 .curpick select{font:16px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 10px;max-width:100%}
 .curnote{font-size:13px;color:var(--mut);margin:8px 0 0;flex-basis:100%}
 @media(max-width:600px){.curpick{flex-basis:100%}.curpick select{flex:1}}
+#cmp th:not(:first-child),#cmp td:not(:first-child){text-align:center}
+#cmp td.act{vertical-align:middle}
+#cmp td:first-child{min-width:8.5em}#cmp td:not(:first-child),#cmp th:not(:first-child){min-width:7.5em}
+#cmp .acts2{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .inst{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--sand);padding:10px max(5vw,16px);font-size:14px}.inst span{flex:1;min-width:200px}
 @media(display-mode:standalone){body{padding-top:env(safe-area-inset-top)}}
 @media(prefers-reduced-motion:reduce){.scale .pin{transition:none}}
@@ -537,7 +541,7 @@ function renderCmp(){const ms=cms();$('cmpEmpty').classList.toggle('hide',ms.len
 $('pdf2').disabled=!ms.length||!DL;$('reset').disabled=!ms.length;$('save').disabled=ms.length>=5;
 if(!ms.length){$('cmp').innerHTML='';$('bars').innerHTML='';return}
 $('cmp').innerHTML=`<tr><th>المؤشر</th>${ms.map(m=>`<th>${esc(m.name)}</th>`).join('')}</tr>`+MET.map(([l,f,s])=>{const b=bestIdx(ms,s,l);return`<tr><td>${l}</td>${ms.map((m,i)=>`<td class="n${i===b?' best':''}">${html(withCur(m.cur,()=>f(m)))}</td>`).join('')}</tr>`}).join('')+
-`<tr><td></td>${ms.map((m,i)=>`<td><div class="row" style="margin:0;gap:6px"><button class="btn sm" data-o="${i}" type="button">افتح</button><button class="btn sm" data-d="${i}" type="button" aria-label="حذف ${esc(m.name)}">حذف</button></div></td>`).join('')}</tr>`;
+`<tr><td></td>${ms.map((m,i)=>`<td class="act"><div class="acts2"><button class="btn sm" data-o="${i}" type="button" aria-label="تعديل ${esc(m.name)}">تعديل</button><button class="btn sm" data-d="${i}" type="button" aria-label="حذف ${esc(m.name)}">حذف</button></div></td>`).join('')}</tr>`;
 const B=[['العائد الداخلي (IRR)',m=>m.IRR],['العائد الكلي على نقدك',m=>m.roi],['العائد الصافي (Cap rate)',m=>m.net]];
 $('bars').innerHTML=B.map(([l,f])=>{const mx=Math.max(1e-9,...ms.map(m=>Math.abs(f(m))||0)),b=bestIdx(ms,f);
 return`<h4>${l}</h4>`+ms.map((m,i)=>`<div class="r${i===b?' b':''}"><span>${esc(m.name)}</span><div class="t"><span style="width:${Math.max(0,(f(m)||0)/mx*100)}%"></span></div><span class="v">${pc(f(m))}</span></div>`).join('')}).join('')}
