@@ -184,6 +184,20 @@ body{padding-bottom:76px}}
 #cmp td.act{vertical-align:middle}
 #cmp td:first-child{min-width:8.5em}#cmp td:not(:first-child),#cmp th:not(:first-child){min-width:7.5em}
 #cmp .acts2{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.mkt .in .txtin{text-align:right;direction:rtl}
+.selfull{flex:1;border:0;background:none;color:var(--ink);font:16px "IBM Plex Sans Arabic",sans-serif;min-height:44px;padding:0 10px;cursor:pointer}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:4px 0 10px}
+.sites a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.sites a small{font-weight:400;font-size:12px;color:var(--mut);direction:ltr;text-align:right}
+.sites a:hover{border-color:var(--sea2)}.sites a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sites .empty{grid-column:1/-1;font-size:14px;color:var(--mut)}
+.mnote{font-size:12px;line-height:1.6;color:var(--mut);margin:0 0 8px}
+.mnote a{color:var(--sea2);font-weight:700}
+.srcpage{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:max(16px,env(safe-area-inset-top)) max(5vw,16px) 40px}
+.srcpage .wrap{max-width:860px}
+.srcpage h2{margin:12px 0 6px}.srcpage h3{font-size:18px;margin:22px 0 6px}
+.srcpage table{font-size:14px}.srcpage td a{color:var(--sea2);direction:ltr;display:inline-block}
+.srcpage .back{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:1}
 .inst{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--sand);padding:10px max(5vw,16px);font-size:14px}.inst span{flex:1;min-width:200px}
 @media(display-mode:standalone){body{padding-top:env(safe-area-inset-top)}}
 @media(prefers-reduced-motion:reduce){.scale .pin{transition:none}}
@@ -198,7 +212,7 @@ body{padding-bottom:76px}}
 </div></div>
 <div class="band"><div class="wrap">
 <h1>كم يعطيك هذا العقار فعلاً؟</h1>
-<p class="sub">أدخل سعر العقار والتأجير والمصاريف والتمويل، فتظهر لك العوائد فوراً: الإجمالي والصافي، والعائد على نقدك، والتدفق النقدي الشهري، والعائد الكامل حتى البيع. الأرقام المعبأة مثال توضيحي لعقار في مسقط، ويمكنك اختيار عملة بلدك.</p>
+<p class="sub">أدخل سعر العقار والتأجير والمصاريف والتمويل، فتظهر لك العوائد فوراً: الإجمالي والصافي، والعائد على نقدك، والتدفق النقدي الشهري، والعائد الكامل حتى البيع. الأرقام المعبأة مثال توضيحي لعقار في مسقط، ويمكنك اختيار عملة دولتك الخليجية أو الدولار الأمريكي.</p>
 <div class="top">
 <div class="seg" role="group" aria-label="نوع العقار"><button id="tRes" aria-pressed="true">سكني</button><button id="tCom" aria-pressed="false">تجاري</button></div>
 <input id="name" class="txt" placeholder="اسم العقار، مثلاً: شقة الموج" maxlength="40">
@@ -226,8 +240,20 @@ body{padding-bottom:76px}}
 <label class="com">أشهر إعفاء بداية العقد<div class="in"><input id="free" inputmode="decimal"><span>شهر</span></div></label>
 </div></fieldset>
 
+<fieldset class="mkt" id="mkt"><legend>الإيجارات المعروضة في منطقتك</legend>
+<p class="help">اكتب اسم المنطقة أو الحي واختر نوع الوحدة، ثم افتح البحث في مواقع الإعلانات العقارية لتقارن الإيجارات المعروضة لعقارات مشابهة قبل أن تُدخل الإيجار المتوقع.</p>
+<div class="fs">
+<label>المنطقة أو الحي<div class="in"><input id="area" class="txtin" placeholder="مثلاً: الخوض" maxlength="40"></div></label>
+<label>نوع الوحدة<div class="in"><select id="utype" class="selfull" aria-label="نوع الوحدة"></select></div></label>
+</div>
+<div class="sites" id="sites"></div>
+<div id="offi"></div>
+<p class="mnote">الأسعار في مواقع الإعلانات أسعار يطلبها المعلنون، وليست أسعار صفقات أو عقود فعلية، ولا تقييماً لأي عقار. هي إشارة تقريبية من مصادر مفتوحة، وقد لا تعكس الواقع، ولا تغني عن دراسة المنطقة ميدانياً أو عن تقييم من مثمّن مرخّص. الحاسبة لا تجمع بيانات من هذه المواقع ولا علاقة لها بها.</p>
+<p class="mnote"><a href="#sources" id="srcLink">المصادر: ما هذه المواقع وكيف تُستخدم؟</a></p>
+</fieldset>
+
 <fieldset><legend>المصاريف السنوية</legend>
-<p class="help">تكاليف تشغيل العقار سنوياً. لكل بند اختر: نسبة من الإيجار المحصّل فعلاً (بعد الشغور)، أو مبلغ ثابت بالسنة يرتفع بنسبة التضخم أدناه. رسوم البلدية على عقود الإيجار تختلف بين السكني والتجاري؛ تأكد من النسبة المطبقة على عقارك.</p>
+<p class="help">تكاليف تشغيل العقار سنوياً. لكل بند اختر: نسبة من الإيجار المحصّل فعلاً (بعد الشغور)، أو مبلغ ثابت بالسنة يرتفع بنسبة التضخم أدناه. <span class="om-only">رسوم البلدية على عقود الإيجار تختلف بين السكني والتجاري؛ تأكد من النسبة المطبقة على عقارك.</span><span class="non-om hide">رسوم البلدية أو الرسوم الحكومية على عقود الإيجار تختلف من دولة لأخرى، وقد لا تكون موجودة في بلدك، فأدخل ما ينطبق على عقارك.</span></p>
 <div class="fs">
 <label>إدارة العقار<div class="in"><input id="mgmt" inputmode="decimal"><select id="mgmtU" class="eu"></select></div></label>
 <label>صيانة<div class="in"><input id="maint" inputmode="decimal"><select id="maintU" class="eu"></select></div></label>
@@ -303,7 +329,8 @@ body{padding-bottom:76px}}
 
 <div class="band"><div class="wrap">
 <h2>دليل المؤشرات: ماذا تعني النسب وما المقبول؟</h2>
-<p class="help">لكل مؤشر: معناه، وهل الأعلى أفضل أم الأقل، والنطاق المرجعي، ثم قيمة عقارك وتقييمها. النطاقات المرجعية أدناه افتراضات عامة تقريبية عن سوق العقار في مسقط، وليست بيانات سوق رسمية ولا مأخوذة من مصدر موثّق<span class="non-om hide">، وقد لا تناسب سوق بلدك</span>: العائد الإجمالي للسكني في مسقط عادةً بين 5% و7%، وللمكاتب والمحلات نحو 8.5% إلى 8.75%، والصافي أقل من الإجمالي بنحو 1.5 إلى 2 نقطة. اعتبرها نقطة انطلاق، فالموقع وجودة المستأجر قد يبرران عائداً أقل أو يتطلبان أعلى.</p>
+<p class="help om-only">لكل مؤشر: معناه، وهل الأعلى أفضل أم الأقل، والنطاق المرجعي، ثم قيمة عقارك وتقييمها. النطاقات المرجعية أدناه افتراضات عامة تقريبية عن سوق العقار في مسقط، وليست بيانات سوق رسمية ولا مأخوذة من مصدر موثّق: العائد الإجمالي للسكني في مسقط عادةً بين 5% و7%، وللمكاتب والمحلات نحو 8.5% إلى 8.75%، والصافي أقل من الإجمالي بنحو 1.5 إلى 2 نقطة. اعتبرها نقطة انطلاق، فالموقع وجودة المستأجر قد يبرران عائداً أقل أو يتطلبان أعلى.</p>
+<p class="help non-om hide">لكل مؤشر: معناه، وهل الأعلى أفضل أم الأقل، والنطاق المرجعي، ثم قيمة عقارك. نطاقات العائد الإجمالي والصافي مبنية على سوق مسقط فلا تُطبَّق مع عملتك، وباقي النطاقات افتراضات عامة وليست بيانات سوق.</p>
 <div class="scroll"><table id="guide"></table></div>
 </div></div>
 
@@ -338,9 +365,9 @@ body{padding-bottom:76px}}
 <footer class="band" style="padding-top:22px"><div class="wrap disc" id="disclaimer" style="border:0;margin:0;padding:0">
 <h3>إخلاء المسؤولية</h3>
 <p>إخلاء مسؤولية: هذه الحاسبة أداة تعليمية مجانية للتقدير فقط. جميع نتائجها، ومنها «قراءة الأرقام» و«السعر الذي يحقق العائد المستهدف»، عمليات حسابية آلية مبنية بالكامل على الأرقام التي تُدخلها وعلى افتراضات عامة قابلة للتعديل، ولا تُعدّ تثميناً عقارياً، ولا استشارة مالية أو استثمارية أو قانونية أو ضريبية، ولا توصية بشراء أي عقار أو بيعه أو تمويله.</p>
-<p>النسب المرجعية تقديرات عامة قد لا تنطبق على عقارك، والأسعار والإيجارات والرسوم والعوائد الفعلية قد تختلف عنها. أرقام السنوات القادمة افتراضات حسابية وليست توقعاً ولا ضماناً.</p>
+<p>النسب المرجعية تقديرات عامة مبنية على سوق مسقط، وقد لا تنطبق على عقارك أو على سوق بلدك، والأسعار والإيجارات والرسوم والعوائد الفعلية قد تختلف عنها. أرقام السنوات القادمة افتراضات حسابية وليست توقعاً ولا ضماناً.</p>
 <p>قبل أي قرار، تحقّق من البيانات لدى الجهات الرسمية، واستعن بمثمّن عقاري مرخّص ومختص مالي أو قانوني عند الحاجة. القرار ومسؤوليته عليك وحدك، ولا يتحمّل مقدّم الأداة أي مسؤولية عن خسارة أو ضرر مباشر أو غير مباشر ينتج عن استخدامها أو الاعتماد عليها، وذلك في الحدود التي يسمح بها القانون. بياناتك تبقى على جهازك ولا تُرسل إلى أي جهة.</p>
-<details><summary class="note" style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:12px">English</summary><p dir="ltr" lang="en" style="text-align:left">Disclaimer: This calculator is a free educational estimation tool. All results, including the "numbers reading" and the "price that meets your target yield", are automatic calculations based entirely on the figures you enter and on general, editable assumptions. They are not a property valuation, nor financial, investment, legal or tax advice, nor a recommendation to buy, sell or finance any property. Reference rates are general estimates and may not apply to your property; future-year figures are arithmetic assumptions, not forecasts or guarantees. Verify all data with official sources and consult a licensed valuer or qualified adviser where needed. Decisions and their consequences are yours alone; to the extent permitted by law, the provider accepts no liability for any loss or damage arising from use of or reliance on this tool. Your data stays on your device.</p></details>
+<details><summary class="note" style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:12px">English</summary><p dir="ltr" lang="en" style="text-align:left">Disclaimer: This calculator is a free educational estimation tool. All results, including the "numbers reading" and the "price that meets your target yield", are automatic calculations based entirely on the figures you enter and on general, editable assumptions. They are not a property valuation, nor financial, investment, legal or tax advice, nor a recommendation to buy, sell or finance any property. Reference rates are general estimates based on the Muscat market and may not apply to your property or your country's market; future-year figures are arithmetic assumptions, not forecasts or guarantees. Verify all data with official sources and consult a licensed valuer or qualified adviser where needed. Decisions and their consequences are yours alone; to the extent permitted by law, the provider accepts no liability for any loss or damage arising from use of or reliance on this tool. Your data stays on your device.</p></details>
 </div></footer>
 
 <button class="mbar off" id="mbar" type="button" aria-label="عرض النتائج الكاملة">
@@ -348,6 +375,22 @@ body{padding-bottom:76px}}
 <span class="m"><small>العائد الداخلي (IRR)</small><b id="mIrr">—</b></span>
 <span class="r"><span class="d" id="mDot"></span><span id="mRead"></span><span class="go" aria-hidden="true">↓</span></span>
 </button>
+
+<section class="srcpage hide" id="sources" aria-labelledby="srcT"><div class="wrap">
+<div class="back"><button class="btn" id="srcBack" type="button">رجوع إلى الحاسبة</button></div>
+<h2 id="srcT">المصادر: مواقع الإعلانات العقارية</h2>
+<p class="help">هذه المواقع التي تفتحها الحاسبة حين تبحث عن الإيجارات المعروضة في منطقتك، مرتبة حسب الدولة. تظهر لك مواقع الدولة المطابقة للعملة التي اخترتها.</p>
+<h3>كيف تعمل؟</h3>
+<p class="help">حين تضغط على موقع، تفتح الحاسبة بحث Google داخل ذلك الموقع باسم المنطقة ونوع الوحدة، فترى الإعلانات في الموقع نفسه وتقارن بنفسك. وزر «بحث عام في Google» يبحث بنفس الطريقة في كل المواقع بدون تحديد موقع، فقد تظهر في نتائجه مواقع غير مذكورة هنا أو صفحات ليست إعلانات. هذه الصفحة تجمع روابط لمواقع إعلانات عقارية عامة، لتسهيل مقارنة الأسعار المعروضة في منطقتك. الحاسبة أداة مستقلة، وليست تابعة لأي من هذه المواقع ولا شريكة لها ولا معتمدة منها، والأسماء المذكورة علامات تجارية لأصحابها. عند فتح أي رابط تنتقل إلى موقع خارجي يخضع لشروطه وسياسة خصوصيته. الحاسبة لا تجمع بيانات من هذه المواقع ولا تحفظها ولا تعرضها، ولا تتحقق من صحة الإعلانات المنشورة فيها.</p>
+<h3>انتبه عند المقارنة</h3>
+<p class="help">الأسعار في مواقع الإعلانات أسعار يطلبها المعلنون، وليست أسعار صفقات أو عقود فعلية، ولا تقييماً لأي عقار. هي إشارة تقريبية من مصادر مفتوحة، وقد لا تعكس الواقع، ولا تغني عن دراسة المنطقة ميدانياً أو عن تقييم من مثمّن مرخّص. الحاسبة لا تجمع بيانات من هذه المواقع ولا علاقة لها بها.</p>
+<h3>مؤشرات رسمية</h3>
+<p class="help">جهات حكومية تنشر مؤشرات مبنية على عقود أو صفقات مسجلة. الرابط يفتح صفحة الجهة نفسها، والحاسبة لا تعرض أي رقم منها. لم نجد مؤشراً رسمياً مفتوحاً للإيجارات في عُمان، فالمؤشر العُماني أدناه لأسعار البيع وليس للإيجارات.</p>
+<div id="offList"></div>
+<h3>مواقع الإعلانات حسب الدولة</h3>
+<div id="srcList"></div>
+<p class="mnote">آخر مراجعة لهذه القائمة: 8 ديسمبر 2026. قد تتغير المواقع أو تتوقف.</p>
+</div></section>
 
 <div class="modal hide" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
 <p id="dlgT" style="margin:0 0 16px"></p>
@@ -428,7 +471,7 @@ $('oNet').textContent=pc(m.net,2);$('oGross').textContent=pc(m.gross);$('oCoc').
 $('oCf').innerHTML=html(om(m.cfm));$('oIrr').textContent=pc(m.IRR);
 $('pin').style.right=`calc(${Math.max(0,Math.min(100,m.net/12*100))}% - 2px)`;
 const bm=type==='res'?[4,6]:[6,8];
-$('oVer').textContent=m.net<bm[0]?`أقل من النطاق المرجعي المفترض ل${type==='res'?'لسكني':'لتجاري'} (${bm[0]}–${bm[1]}%).`:m.net<bm[1]?'ضمن النطاق المرجعي المفترض لهذا النوع.':'أعلى من النطاق المرجعي المفترض. تأكد أن الإيجار والشغور واقعيان.';
+$('oVer').textContent=CUR!=='OMR'?'النطاق المرجعي للعائد الصافي مبني على سوق مسقط، لذلك لا يُعرض تقييم له مع عملتك. قارن النتيجة بالعوائد المعروفة في سوق بلدك.':m.net<bm[0]?`أقل من النطاق المرجعي المفترض ل${type==='res'?'لسكني':'لتجاري'} (${bm[0]}–${bm[1]}%).`:m.net<bm[1]?'ضمن النطاق المرجعي المفترض لهذا النوع.':'أعلى من النطاق المرجعي المفترض. تأكد أن الإيجار والشغور واقعيان.';
 $('roiTitle').textContent=`العائد الكامل خلال ${yrs(m.hold)} من الاحتفاظ`;
 const T=[['التأجير المحصّل',om(m.sumColl)],['المصاريف',om(-m.sumExp)],['أقساط التمويل',om(-m.sumDebt)],['صافي التدفق النقدي',om(m.sumCf)],
 ['صافي البيع بعد سداد التمويل',om(m.saleNet)],['نقدك المدفوع',om(m.equity)],['الربح الكلي',om(m.profit),1],['العائد الكلي على نقدك',pc(m.roi),1],
@@ -444,7 +487,7 @@ const rows=[['سعر العقار',om(m.v.price)],['رسوم التسجيل + ا
 ['تغطية الدين DSCR',isFinite(m.dscr)?m.dscr.toFixed(2)+'×':'بلا تمويل'],[`قيمة البيع المتوقعة بعد ${yrs(m.hold)}`,om(m.saleV)],['تكاليف البيع',om(m.saleV*m.v.sell/100)],['المتبقي من التمويل عند البيع',om(m.ys[m.hold-1].bal)]];
 $('det').innerHTML=rows.map(([a,b])=>`<tr><td>${a}</td><td class="n">${html(b)}</td></tr>`).join('');
 $('oCf').className=m.cfm<0?'neg':'';
-if(hi>=m.hold||hi<0)hi=m.hold-1;tip();draw();renderVerdict();
+if(hi>=m.hold||hi<0)hi=m.hold-1;tip();draw();renderVerdict();if($('utype').options.length!==UTYPES[type].length||!UTYPES[type].some(u=>u[0]===$('utype').value))fillUtypes();renderSites();
 try{localStorage.setItem('reroi2.cur',JSON.stringify({type,v,u,name:$('name').value,cur:CUR}))}catch(e){}}
 
 function tip(){const o=M.ys[hi];if(!o)return;
@@ -490,11 +533,11 @@ new MutationObserver(draw).observe(document.documentElement,{attributes:true,att
 function grades(m){const res=m.t==='res',tg=m.v.tgt||8,fin=m.loan>0,G=[];
 const band=(v,lo,hi,up=true)=>!isFinite(v)?'i':up?(v>=hi?'g':v>=lo?'o':'b'):(v<=lo?'g':v<=hi?'o':'b');
 const add=(k,label,val,str,dir,base,st,what)=>G.push({k,label,val,str,dir,base,st,what});
-const gb=res?[5,7]:[7,8.5],nb=res?[4,6]:[6,7.5];
-add('gross','العائد الإجمالي',m.gross,pc(m.gross),'الأعلى أفضل',`ضعيف تحت ${gb[0]}% · مقبول ${gb[0]}–${gb[1]}% · جيد ${gb[1]}% فأكثر`,band(m.gross,...gb),'الإيجار السنوي الكامل ÷ سعر العقار، قبل أي مصاريف. سريع للفرز الأولي فقط.');
-add('net','العائد الصافي (Cap rate)',m.net,pc(m.net,2),'الأعلى أفضل',`ضعيف تحت ${nb[0]}% · مقبول ${nb[0]}–${nb[1]}% · جيد ${nb[1]}% فأكثر`,band(m.net,...nb),'صافي الدخل بعد الشغور والمصاريف ÷ التكلفة الكلية. أهم مؤشر لمقارنة العقارات بغض النظر عن التمويل.');
+const gb=res?[5,7]:[7,8.5],nb=res?[4,6]:[6,7.5],omr=(m.cur||CUR)==='OMR',NOMK='النطاق مبني على سوق مسقط ولا يُطبَّق مع عملتك';
+add('gross','العائد الإجمالي',m.gross,pc(m.gross),'الأعلى أفضل',omr?`ضعيف تحت ${gb[0]}% · مقبول ${gb[0]}–${gb[1]}% · جيد ${gb[1]}% فأكثر`:NOMK,omr?band(m.gross,...gb):'i','الإيجار السنوي الكامل ÷ سعر العقار، قبل أي مصاريف. سريع للفرز الأولي فقط.');
+add('net','العائد الصافي (Cap rate)',m.net,pc(m.net,2),'الأعلى أفضل',omr?`ضعيف تحت ${nb[0]}% · مقبول ${nb[0]}–${nb[1]}% · جيد ${nb[1]}% فأكثر`:NOMK,omr?band(m.net,...nb):'i','صافي الدخل بعد الشغور والمصاريف ÷ التكلفة الكلية. أهم مؤشر لمقارنة العقارات بغض النظر عن التمويل.');
 add('coc','العائد على نقدك',m.coc,pc(m.coc),'الأعلى أفضل','ضعيف تحت 3% · مقبول 3–7% · جيد 7% فأكثر',band(m.coc,3,7),'التدفق النقدي السنوي بعد التمويل ÷ النقد الذي دفعته من جيبك. يقيس ما يدره مالك أنت سنوياً.');
-add('cfm','التدفق النقدي الشهري',m.cfm,om(m.cfm),'الأعلى أفضل','سالب = تدفع من جيبك كل شهر · صفر فأكثر مقبول',m.cfm<0?'b':m.cfm<20?'o':'g','ما يبقى لك شهرياً بعد المصاريف والقسط. السالب يعني أن العقار يستهلك دخلك الآخر.');
+add('cfm','التدفق النقدي الشهري',m.cfm,om(m.cfm),'الأعلى أفضل','ضعيف إذا كان سالباً · مقبول أقل من 5% من الإيجار الشهري · جيد 5% فأكثر',m.cfm<0?'b':m.cfm<0.05*m.v.rent?'o':'g','ما يبقى لك شهرياً بعد المصاريف والقسط. السالب يعني أن العقار يستهلك دخلك الآخر.');
 if(fin){add('dscr','تغطية الدين DSCR',m.dscr,m.dscr.toFixed(2)+'×','الأعلى أفضل','خطر تحت 1.0 · ضيق 1.0–1.25 · آمن 1.25 فأكثر (معيار البنوك)',band(m.dscr,1,1.25),'صافي الدخل ÷ أقساط التمويل السنوية. 1.25 تعني أن الدخل يغطي القسط ويبقى 25% هامش أمان.');
 const sp=m.net-m.v.rate;add('spread','فرق العائد عن معدل الربح',sp,(sp>=0?'+':'')+sp.toFixed(2)+' نقطة','الأعلى أفضل','سالب = التمويل يخفض عائدك · موجب = التمويل يرفعه',sp<0?'b':sp<1?'o':'g','العائد الصافي ناقص معدل ربح التمويل. إذا كان سالباً فالتمويل يخفض العائد على نقدك.')}
 add('irr','العائد الداخلي (IRR)',m.IRR,pc(m.IRR),'الأعلى أفضل',`ضعيف تحت ${tg-3}% · قريب ${tg-3}–${tg}% · يبلغ المستهدف ${tg}% فأكثر`,band(m.IRR,tg-3,tg),'العائد السنوي الحقيقي على نقدك من الشراء حتى البيع، يشمل التأجير وارتفاع القيمة وتوقيت كل مبلغ. يُقارن بالعائد المستهدف.');
@@ -556,7 +599,7 @@ $('reset').onclick=async()=>{if(await ask('حذف كل العقارات من ا�
 
 /* تقارير PDF مرسومة على canvas ثم مضمنة في PDF */
 const TC={};function tint(ch,col){const key=ch+col;if(TC[key])return TC[key];const im=SYMS[ch].img;const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return TC[key]=c}
-const DISC_AR=["إخلاء مسؤولية: هذه الحاسبة أداة تعليمية مجانية للتقدير فقط. جميع نتائجها، ومنها «قراءة الأرقام» و«السعر الذي يحقق العائد المستهدف»، عمليات حسابية آلية مبنية بالكامل على الأرقام التي تُدخلها وعلى افتراضات عامة قابلة للتعديل، ولا تُعدّ تثميناً عقارياً، ولا استشارة مالية أو استثمارية أو قانونية أو ضريبية، ولا توصية بشراء أي عقار أو بيعه أو تمويله.", "النسب المرجعية تقديرات عامة قد لا تنطبق على عقارك، والأسعار والإيجارات والرسوم والعوائد الفعلية قد تختلف عنها. أرقام السنوات القادمة افتراضات حسابية وليست توقعاً ولا ضماناً.", "قبل أي قرار، تحقّق من البيانات لدى الجهات الرسمية، واستعن بمثمّن عقاري مرخّص ومختص مالي أو قانوني عند الحاجة. القرار ومسؤوليته عليك وحدك، ولا يتحمّل مقدّم الأداة أي مسؤولية عن خسارة أو ضرر مباشر أو غير مباشر ينتج عن استخدامها أو الاعتماد عليها، وذلك في الحدود التي يسمح بها القانون. بياناتك تبقى على جهازك ولا تُرسل إلى أي جهة."],DISC_EN="Disclaimer: This calculator is a free educational estimation tool. All results, including the \"numbers reading\" and the \"price that meets your target yield\", are automatic calculations based entirely on the figures you enter and on general, editable assumptions. They are not a property valuation, nor financial, investment, legal or tax advice, nor a recommendation to buy, sell or finance any property. Reference rates are general estimates and may not apply to your property; future-year figures are arithmetic assumptions, not forecasts or guarantees. Verify all data with official sources and consult a licensed valuer or qualified adviser where needed. Decisions and their consequences are yours alone; to the extent permitted by law, the provider accepts no liability for any loss or damage arising from use of or reliance on this tool. Your data stays on your device.";
+const DISC_AR=["إخلاء مسؤولية: هذه الحاسبة أداة تعليمية مجانية للتقدير فقط. جميع نتائجها، ومنها «قراءة الأرقام» و«السعر الذي يحقق العائد المستهدف»، عمليات حسابية آلية مبنية بالكامل على الأرقام التي تُدخلها وعلى افتراضات عامة قابلة للتعديل، ولا تُعدّ تثميناً عقارياً، ولا استشارة مالية أو استثمارية أو قانونية أو ضريبية، ولا توصية بشراء أي عقار أو بيعه أو تمويله.", "النسب المرجعية تقديرات عامة مبنية على سوق مسقط، وقد لا تنطبق على عقارك أو على سوق بلدك، والأسعار والإيجارات والرسوم والعوائد الفعلية قد تختلف عنها. أرقام السنوات القادمة افتراضات حسابية وليست توقعاً ولا ضماناً.", "قبل أي قرار، تحقّق من البيانات لدى الجهات الرسمية، واستعن بمثمّن عقاري مرخّص ومختص مالي أو قانوني عند الحاجة. القرار ومسؤوليته عليك وحدك، ولا يتحمّل مقدّم الأداة أي مسؤولية عن خسارة أو ضرر مباشر أو غير مباشر ينتج عن استخدامها أو الاعتماد عليها، وذلك في الحدود التي يسمح بها القانون. بياناتك تبقى على جهازك ولا تُرسل إلى أي جهة."],DISC_EN="Disclaimer: This calculator is a free educational estimation tool. All results, including the \"numbers reading\" and the \"price that meets your target yield\", are automatic calculations based entirely on the figures you enter and on general, editable assumptions. They are not a property valuation, nor financial, investment, legal or tax advice, nor a recommendation to buy, sell or finance any property. Reference rates are general estimates based on the Muscat market and may not apply to your property or your country's market; future-year figures are arithmetic assumptions, not forecasts or guarantees. Verify all data with official sources and consult a licensed valuer or qualified adviser where needed. Decisions and their consequences are yours alone; to the extent permitted by law, the provider accepts no liability for any loss or damage arising from use of or reliance on this tool. Your data stays on your device.";
 const FN=(s,w)=>`${w||400} ${s}px "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif`;
 const RC={ink:'#14202a',mut:'#56636b',sea:'#0e5e73',soft:'#b9d3da',line:'#dcd6ca',acc:'#ff5a3c',neg:'#c2361c',band:'#efe7d8',pos:'#0b7a55'};
 class Rep{constructor(){this.W=1240;this.H=1754;this.m=72;this.pages=[];this.add()}
@@ -654,12 +697,37 @@ function setCur(c){CUR=CURMAP[c]?c:'OMR';$('curSel').value=CUR;paintCur();const 
 document.querySelectorAll('.om-only').forEach(e=>e.classList.toggle('hide',!om_));document.querySelectorAll('.non-om').forEach(e=>e.classList.toggle('hide',om_));$('curNote').classList.toggle('hide',om_)}
 $('curSel').innerHTML=CURS.map(c=>`<option value="${c[0]}">${c[0]==='USD'?c[2]:c[1]+' — '+c[2]} (${c[0]})</option>`).join('');
 $('curSel').onchange=()=>{setCur($('curSel').value);calc();renderCmp()};
+const SITES={
+OMR:[['Oman Real','omanreal.com','منصة إعلانات عقارية عُمانية'],['Bayut Oman','bayut.om','منصة إعلانات عقارية'],['Savills','search.savills.com','شركة وساطة عقارية تعرض إعلاناتها']],
+SAR:[['عقار','sa.aqar.fm','منصة إعلانات عقارية سعودية'],['Bayut','bayut.sa','منصة إعلانات عقارية'],['وصلت','wasalt.sa','منصة إعلانات عقارية سعودية']],
+AED:[['Bayut','bayut.com','منصة إعلانات عقارية'],['Property Finder','propertyfinder.ae','منصة إعلانات عقارية'],['dubizzle','dubizzle.com','موقع إعلانات مبوبة فيه قسم للعقارات']],
+KWD:[['بوشملان','boshamlan.com','منصة إعلانات عقارية كويتية'],['4Sale','q84sale.com','موقع إعلانات مبوبة فيه قسم للعقارات']],
+QAR:[['Qatar Living','qatarliving.com','موقع إعلانات فيه قسم للعقارات'],['Property Finder','propertyfinder.qa','منصة إعلانات عقارية']],
+BHD:[['Property Finder','propertyfinder.bh','منصة إعلانات عقارية']]};
+const OFFI={
+OMR:[['المركز الوطني للإحصاء والمعلومات','ncsi.gov.om','https://www.ncsi.gov.om/','مؤشر ربع سنوي لأسعار بيع العقارات حسب المحافظة. لا يشمل الإيجارات.']],
+SAR:[['الهيئة العامة للعقار: المؤشرات العقارية','rei.rega.gov.sa','https://rei.rega.gov.sa/en/advanced-search/rental-market','متوسط الإيجار حسب الحي من عقود «إيجار» الموثّقة.']],
+AED:[['دائرة الأراضي والأملاك في دبي','dubailand.gov.ae','https://dubailand.gov.ae/ar/open-data/residential-rental-performance-index','مؤشر أداء الإيجارات السكنية في دبي فقط.']]};
+const CNAME={OMR:'عُمان',SAR:'السعودية',AED:'الإمارات',KWD:'الكويت',QAR:'قطر',BHD:'البحرين'};
+const UTYPES={res:[['شقة','apartment'],['فيلا','villa'],['منزل','house'],['استوديو','studio']],com:[['محل','shop'],['مكتب','office'],['مستودع','warehouse'],['معرض','showroom']]};
+function fillUtypes(){const sel=$('utype'),prev=sel.value;sel.innerHTML=UTYPES[type].map(([a])=>`<option>${a}</option>`).join('');if(UTYPES[type].some(u=>u[0]===prev))sel.value=prev}
+function renderSites(){const oc=OFFI[CUR];$('offi').innerHTML=oc?`<p class="note" style="margin:2px 0 4px">مؤشرات رسمية</p><div class="sites">${oc.map(([n,d,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer"><span>${esc(n)}</span><small>${esc(d)}</small></a>`).join('')}</div>`:'';const list=SITES[CUR],area=$('area').value.trim(),ut=(UTYPES[type].find(u=>u[0]===$('utype').value)||UTYPES[type][0]);
+if(!list){const g0='https://www.google.com/search?q='+encodeURIComponent(`(للإيجار OR "for rent") (${ut[0]} OR ${ut[1]})`+(area?` "${area}"`:''));$('sites').innerHTML=`<a href="${g0}" target="_blank" rel="noopener noreferrer"><span>بحث عام في Google</span><small>كل المواقع</small></a><p class="empty">اختر عملة دولة خليجية لتظهر مواقع الإعلانات الخاصة بها.</p>`;return}
+const q=d=>'https://www.google.com/search?q='+encodeURIComponent(`site:${d} (للإيجار OR "for rent") (${ut[0]} OR ${ut[1]})`+(area?` "${area}"`:''));
+const g='https://www.google.com/search?q='+encodeURIComponent(`(للإيجار OR "for rent") (${ut[0]} OR ${ut[1]})`+(area?` "${area}"`:'')+` ${CNAME[CUR]}`);
+$('sites').innerHTML=`<a href="${g}" target="_blank" rel="noopener noreferrer"><span>بحث عام في Google</span><small>كل المواقع</small></a>`+list.map(([n,d])=>`<a href="${q(d)}" target="_blank" rel="noopener noreferrer"><span>${esc(n)}</span><small>${esc(d)}</small></a>`).join('')}
+function renderSources(){$('offList').innerHTML=`<div class="scroll"><table><tr><th>الدولة</th><th>الجهة</th><th>ماذا تنشر</th></tr>${Object.keys(OFFI).map(c=>OFFI[c].map(([n,d,u,t])=>`<tr><td>${CNAME[c]}</td><td><b>${esc(n)}</b><br><a href="${u}" target="_blank" rel="noopener noreferrer">${esc(d)}</a></td><td>${esc(t)}</td></tr>`).join('')).join('')}</table></div>`;$('srcList').innerHTML=Object.keys(SITES).map(c=>`<h3>${CNAME[c]}</h3><div class="scroll"><table><tr><th>الموقع</th><th>الوصف</th></tr>${SITES[c].map(([n,d,t])=>`<tr><td><b>${esc(n)}</b><br><a href="https://${d}" target="_blank" rel="noopener noreferrer">${esc(d)}</a></td><td>${esc(t)}</td></tr>`).join('')}</table></div>`).join('')}
+function route(){const on=location.hash==='#sources';$('sources').classList.toggle('hide',!on);document.body.style.overflow=on?'hidden':'';if(on){renderSources();$('srcBack').focus()}}
+$('srcBack').onclick=()=>{if(history.length>1&&location.hash==='#sources')history.back();else{location.hash='';route()}};
+addEventListener('hashchange',route);
+$('area').addEventListener('input',()=>{renderSites();try{localStorage.setItem('reroi2.area',$('area').value)}catch(e){}});$('utype').addEventListener('change',renderSites);
+try{$('area').value=localStorage.getItem('reroi2.area')||''}catch(e){}
 $('f').addEventListener('input',calc);$('f').addEventListener('change',calc);$('f').addEventListener('submit',e=>e.preventDefault());$('name').addEventListener('input',calc);
 $('tRes').onclick=()=>{fill('res',P.res.v,P.res.u);calc()};$('tCom').onclick=()=>{fill('com',P.com.v,P.com.u);calc()};
 let cur=null;try{cur=JSON.parse(localStorage.getItem('reroi2.cur'))}catch(e){}
 setCur(cur&&cur.cur||'OMR');
 if(cur&&P[cur.type]){fill(cur.type,{...P[cur.type].v,...cur.v},{...P[cur.type].u,...cur.u});$('name').value=cur.name||''}else fill('res',P.res.v,P.res.u);
-calc();renderCmp();document.fonts&&document.fonts.ready.then(draw);
+calc();renderCmp();route();document.fonts&&document.fonts.ready.then(draw);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let dismissed=false;try{dismissed=localStorage.getItem('reroi2.inst')==='x'}catch(e){}
 let deferred=null;const showInst=t=>{if(standalone||dismissed)return;if(t)$('instT').textContent=t;$('inst').classList.remove('hide')};

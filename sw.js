@@ -1,5 +1,5 @@
 // غيّر رقم النسخة عند كل تحديث للملفات حتى تصل النسخة الجديدة للأجهزة المثبّتة
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'reroi-' + VERSION;
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'jspdf.umd.min.js', 'fonts/fonts.css',
