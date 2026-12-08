@@ -64,9 +64,9 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:10px}
 .k{font-size:14px;opacity:.88}
 .big{font-size:clamp(48px,9vw,76px);font-weight:700;line-height:1;margin:6px 0 4px;direction:ltr;text-align:right}
 .verdict{font-size:15px;opacity:.94}
-.scale{position:relative;height:40px;margin:18px 0 6px}
-.scale .bar{position:absolute;inset:16px 0 auto;height:8px;border-radius:4px;background:linear-gradient(to left,#e9785f,#f2c14e 35%,#5fd3a3 70%,#2bb88a)}
-.scale .pin{position:absolute;top:6px;width:4px;height:28px;background:#fff;border-radius:2px;box-shadow:0 0 0 3px rgba(0,0,0,.18);transition:right .35s}
+.scale{position:relative;height:40px;margin:18px 0 6px;direction:ltr}
+.scale .bar{position:absolute;inset:16px 0 auto;height:8px;border-radius:4px;background:linear-gradient(to right,#e9785f,#f2c14e 35%,#5fd3a3 70%,#2bb88a)}
+.scale .pin{position:absolute;top:6px;width:4px;height:28px;background:#fff;border-radius:2px;box-shadow:0 0 0 3px rgba(0,0,0,.18);transition:left .35s}
 .ticks{display:flex;justify-content:space-between;font-size:13px;opacity:.85;direction:ltr}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .kpi{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
@@ -469,8 +469,8 @@ function calc(){
 const {v,u}=read();M=model(type,v,u);const m=M,y1=m.y1;
 $('oNet').textContent=pc(m.net,2);$('oGross').textContent=pc(m.gross);$('oCoc').textContent=pc(m.coc);
 $('oCf').innerHTML=html(om(m.cfm));$('oIrr').textContent=pc(m.IRR);
-$('pin').style.right=`calc(${Math.max(0,Math.min(100,m.net/12*100))}% - 2px)`;
-const bm=type==='res'?[4,6]:[6,8];
+$('pin').style.left=`calc(${Math.max(0,Math.min(100,m.net/12*100))}% - 2px)`;
+const bm=type==='res'?[4,6]:[6,8];{const lo=bm[0]/12*100,hi=bm[1]/12*100;document.querySelector('.scale .bar').style.background=CUR!=='OMR'?'linear-gradient(to right,rgba(255,255,255,.35),rgba(255,255,255,.75))':`linear-gradient(to right,#e9785f 0%,#e9785f ${lo-4}%,#f2c14e ${lo+2}%,#f2c14e ${hi-3}%,#5fd3a3 ${hi+3}%,#2bb88a 100%)`}
 $('oVer').textContent=CUR!=='OMR'?'النطاق المرجعي للعائد الصافي مبني على سوق مسقط، لذلك لا يُعرض تقييم له مع عملتك. قارن النتيجة بالعوائد المعروفة في سوق بلدك.':m.net<bm[0]?`أقل من النطاق المرجعي المفترض ل${type==='res'?'لسكني':'لتجاري'} (${bm[0]}–${bm[1]}%).`:m.net<bm[1]?'ضمن النطاق المرجعي المفترض لهذا النوع.':'أعلى من النطاق المرجعي المفترض. تأكد أن الإيجار والشغور واقعيان.';
 $('roiTitle').textContent=`العائد الكامل خلال ${yrs(m.hold)} من الاحتفاظ`;
 const T=[['التأجير المحصّل',om(m.sumColl)],['المصاريف',om(-m.sumExp)],['أقساط التمويل',om(-m.sumDebt)],['صافي التدفق النقدي',om(m.sumCf)],
